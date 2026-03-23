@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Почему реклама перестала окупаться и что с этим делать</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(45deg, transparent 40%, rgba(192, 57, 43, 0.03) 100%);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 40px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: #c0392b;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-alt {
+            background: #fafafa;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #c0392b;
+            color: white;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        .section-intro {
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+        
+        .card-red {
+            background: #f8f8f8;
+            color: #1a1a1a;
+            border: 2px solid #c0392b;
+        }
+        
+        .card-red h3, .card-red p {
+            color: #1a1a1a;
+        }
+        
+        .card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .card p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        /* Comparison Table */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .comparison-col {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .comparison-col h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #eee;
+        }
+        
+        .comparison-col:first-child h4 {
+            color: #999;
+            border-color: #ddd;
+        }
+        
+        .comparison-col:last-child h4 {
+            color: #c0392b;
+            border-color: #c0392b;
+        }
+        
+        .comparison-col ul {
+            list-style: none;
+        }
+        
+        .comparison-col li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            font-size: 15px;
+        }
+        
+        .comparison-col li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: #c0392b;
+            font-weight: 700;
+        }
+        
+        .comparison-col:first-child li::before {
+            color: #ccc;
+        }
+        
+        /* Quote Block */
+        .quote-block {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .quote-block::before {
+            content: '"';
+            font-size: 120px;
+            color: #c0392b;
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .quote-block p {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+        
+        .quote-author {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #999;
+            font-style: normal;
+        }
+        
+        /* Steps */
+        .steps {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 45px;
+            height: 45px;
+            background: #c0392b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .step-content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        
+        .step-content p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Roles Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-top: 4px solid #c0392b;
+            transition: transform 0.3s ease;
+        }
+        
+        .role-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .role-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .role-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .role-tag {
+            display: inline-block;
+            background: #f5f5f5;
+            color: #c0392b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Case Study */
+        .case-study {
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            border-radius: 24px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 2px solid #f0f0f0;
+        }
+        
+        .case-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .case-icon {
+            width: 60px;
+            height: 60px;
+            background: #c0392b;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .case-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .case-subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .scenario {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 4px solid;
+        }
+        
+        .scenario-bad {
+            border-color: #ddd;
+        }
+        
+        .scenario-good {
+            border-color: #c0392b;
+        }
+        
+        .scenario-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .scenario-bad .scenario-label {
+            color: #999;
+        }
+        
+        .scenario-good .scenario-label {
+            color: #c0392b;
+        }
+        
+        .scenario h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .scenario ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .scenario li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+        
+        .scenario li::before {
+            content: '×';
+            position: absolute;
+            left: 0;
+            color: #ccc;
+            font-weight: 700;
+        }
+        
+        .scenario-good li::before {
+            content: '✓';
+            color: #c0392b;
+        }
+        
+        .result-box {
+            background: #c0392b;
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+        }
+        
+        .result-box h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+        }
+        
+        .checklist h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: #c0392b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .checklist-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+        
+        .checklist-item p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        /* Final CTA */
+        .final-section {
+            background: #1a1a1a;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .final-section h2 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+        
+        .final-section p {
+            font-size: 20px;
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .highlight {
+            color: #c0392b;
+            font-weight: 700;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-study {
+                padding: 30px 20px;
+            }
+            
+            .quote-block {
+                padding: 30px;
+            }
+            
+            .quote-block::before {
+                font-size: 80px;
+                top: -10px;
+            }
+            
+            .section h2 {
+                font-size: 28px;
+            }
+        }
+        
+        /* Interactive elements */
+        .interactive-card {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card::after {
+            content: '→';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c0392b;
+            font-size: 24px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-card:hover::after {
+            opacity: 1;
+            right: 25px;
+        }
+        
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .expanded .expandable-content {
+            max-height: 500px;
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Маркетолог в сфере закупки рекламы</div>
+            <h1>Почему реклама перестала окупаться и что с этим делать</h1>
+            <p class="hero-subtitle">Как перестать быть «проводником к блогеру» и стать архитектором маркетинговых систем, которые приносят результат</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- Section 1: Diagnosis -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>Диагноз: закупка умерла как самостоятельный инструмент</h2>
+                <p class="section-intro">Смотрите, что происходит. Бюджеты те же, клики дорожают, продажи падают. Но проблема не в том, что реклама перестала работать.</p>
+            </div>
+            
+            <div class="quote-block">
+                <p>Закупка перестала быть ключевым и единственным форматом рекламы. Это не моя придумка — это то, что рынок уже показал всем, кто готов видеть.</p>
+                <div class="quote-author">— Александра Самородова</div>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-col">
+                    <h4>Было раньше</h4>
+                    <ul>
+                        <li>Бюджет = закупка. Линейный процесс</li>
+                        <li>Клиент хотел дешёвый клик</li>
+                        <li>Закупщик отвечал только за трафик</li>
+                        <li>Работали широко: «все, кто фитнес — в фитнес-клуб»</li>
+                    </ul>
+                </div>
+                <div class="comparison-col">
+                    <h4>Стало сейчас</h4>
+                    <ul>
+                        <li>Бюджет = маркетинговая система. Нелинейный процесс</li>
+                        <li>Клиент хочет продаж и усиление бренда</li>
+                        <li>Маркетолог отвечает за весь путь клиента</li>
+                        <li>Работаем узко — конкретные сегменты с болями</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Three Factors -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>Почему «просто закупка» перестала работать</h2>
+                <p class="section-intro">Три фактора, которые изменили рынок навсегда. И это не временные трудности — это новая реальность.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Потребитель изменился</h4>
+                        <p>Люди перегреты рекламой. Баннерная слепота на максимуме. Люди не принимают импульсивных решений — их нужно вести дольше, через контент, который закрывает конкретные возражения.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Бизнес клиента стал сложнее</h4>
+                        <p>Комиссии маркетплейсов выросли, налоги изменились, юнит-экономика жёстче. Клиент не может позволить себе «попробовать рекламу». Ему нужен предсказуемый результат. И он готов платить за него — но не за «попробуем у блогера, авось зайдёт».</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Блогеры раздули цены без роста качества</h4>
+                        <p>С 2024 года стоимость интеграций перестала соответствовать охватам. Вы платите больше — получаете меньше внимания аудитории. Это просто математика, с которой нужно уметь работать.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Three Roles -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>Разница между профессиями: кто есть кто</h2>
+                <p class="section-intro">Важно не путать три разных направления. Я учу именно маркетолога в сфере рекламы — специалиста 2-в-1.</p>
+            </div>
+
+            <div class="roles-grid">
+                <div class="role-card">
+                    <h4>Менеджер по закупке рекламы</h4>
+                    <p>Находит и покупает рекламные площадки для клиента, работает с блогерами и каналами. Получает % от бюджета или фиксированную оплату.</p>
+                    <span class="role-tag">Проводник к блогеру</span>
+                </div>
+                
+                <div class="role-card">
+                    <h4>Менеджер по продаже рекламы</h4>
+                    <p>Работает с блогерами, находит им рекламодателей, ведёт переговоры. Зарабатывает на комиссии от проданной рекламы.</p>
+                    <span class="role-tag">Агент блогера</span>
+                </div>
+                
+                <div class="role-card" style="border-color: #c0392b; background: #fafafa;">
+                    <h4>Маркетолог в сфере рекламы</h4>
+                    <p>Разрабатывает комплексную стратегию: стратегия → позиционирование → контент → воронки → закупка как инструмент. Работает в 7 социальных сетей.</p>
+                    <span class="role-tag" style="background: #c0392b; color: white;">Это то, чему я учу</span>
+                </div>
+            </div>
+
+            <div class="quote-block" style="margin-top: 40px;">
+                <p>Менеджер по закупке рекламы и маркетолог в сфере рекламы — это два специалиста, которые мыслят совсем по-разному. Закупщик думает: «Куда пойдём, у кого купим». Маркетолог думает: «Какой путь проходит клиент, где он теряется, что ему нужно услышать».</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Case Study -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2>Разбор кейса: бренд сумок за 10–12 тысяч</h2>
+                <p class="section-intro">Клиент — селлер на Wildberries и Ozon, премиум-сегмент, бюджет 500 тысяч. Смотрите разницу подходов.</p>
+            </div>
+
+            <div class="case-study">
+                <div class="case-header">
+                    <div class="case-icon">💼</div>
+                    <div>
+                        <div class="case-title">Кейс: Премиальные сумки</div>
+                        <div class="case-subtitle">Бюджет 500 000 ₽ • Wildberries + Ozon</div>
+                    </div>
+                </div>
+
+                <div class="scenario scenario-bad">
+                    <div class="scenario-label">Сценарий А: Закупщик рекламы</div>
+                    <h4>«Разместимся у стилистов»</h4>
+                    <ul>
+                        <li>300–400K на рекламу у фэшн-инфлюенсеров</li>
+                        <li>100K на таргет</li>
+                        <li>Охваты есть, переходы есть, продаж мало</li>
+                        <li>Почему: аудитория не готова купить сумку за 10K «по клику»</li>
+                    </ul>
+                </div>
+
+                <div class="scenario scenario-good">
+                    <div class="scenario-label">Сценарий Б: Маркетолог в сфере рекламы</div>
+                    <h4>«Строим систему продаж»</h4>
+                    <ul>
+                        <li><strong>Этап 1:</strong> Стратегия и позиционирование — 80-100K</li>
+                        <li><strong>Этап 2:</strong> Контент-система с UGC-креаторами — 100K</li>
+                        <li><strong>Этап 3:</strong> UGC-завод: 10-15 креаторов вместо 2-3 дорогих блогеров</li>
+                        <li><strong>Этап 4:</strong> Воронки в Instagram/Telegram с прогревом</li>
+                        <li><strong>Этап 5:</strong> Точечная закупка под инфоповоды</li>
+                    </ul>
+                </div>
+
+                <div class="result-box">
+                    <h4>Итог: 5-6 раз лучше результат</h4>
+                    <p>Вы зарабатываете не 20% от бюджета (100K), а 200-300K за стратегию + контент + координацию + закупку. Клиент получает систему, которая работает.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Why It's Profitable -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2>Почему это выгодно именно вам</h2>
+                <p class="section-intro">Ключевой сдвиг мышления: от объёма к глубине. Не 10 клиентов по 20K, а 1-3 клиента в долгую.</p>
+            </div>
+
+            <div class="quote-block">
+                <p>Вам не нужно искать 10 клиентов, чтобы выйти на желаемый доход. Достаточно взять 1-3 клиентов и вести их в долгую.</p>
+            </div>
+
+            <div class="card card-red">
+                <h3>Три преимущества новой модели</h3>
+                <p style="margin-top: 20px; line-height: 2;">
+                    <strong>1.</strong> Вы зарабатываете больше с одного клиента — за стратегию, контент, координацию, закупку<br><br>
+                    <strong>2.</strong> Клиенты остаются с вами дольше — потому что вы даёте результат, а не «попробовали рекламу»<br><br>
+                    <strong>3.</strong> Вы становитесь незаменимыми — менеджера по закупке можно заменить. Маркетолога, который знает бизнес клиента изнутри — нет.
+                </p>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; font-size: 24px;">Дополнительные направления монетизации</h3>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number" style="background: #1a1a1a;">1</div>
+                    <div class="step-content">
+                        <h4>Продажа рекламы</h4>
+                        <p>Работайте не только со стороны закупщика — помогайте блогерам продавать их площадки. Это вторая сторона одного рынка.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number" style="background: #1a1a1a;">2</div>
+                    <div class="step-content">
+                        <h4>Локальная реклама</h4>
+                        <p>Продвижение экспертов, коммерции, мероприятий в городах и регионах — часто недооценённая ниша с высоким чеком.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number" style="background: #1a1a1a;">3</div>
+                    <div class="step-content">
+                        <h4>Контент-завод и UGS-креаторы</h4>
+                        <p>Организация производства контента как системная услуга. Не разовые съёмки, а конвейер под клиента.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Action Plan -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2>Что делать прямо сейчас</h2>
+                <p class="section-intro">Конкретные шаги, которые я даю своим ученикам с 16 потока. Не теория — практика.</p>
+            </div>
+
+            <div class="checklist">
+                <h3>План трансформации</h3>
+                
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Перестаньте продавать «закупку рекламы»</h4>
+                        <p>В резюме, переговорах, позиционировании — вы не «ищу блогеров». Вы «строю систему привлечения клиентов через маркетинг в соцсетях».</p>
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Освойте язык маркетинга точечно</h4>
+                        <p>Не универсальный маркетолог — а анализ ЦА, customer journey, воронки, UGC-контент, сценарии Reels. Это не «переквалификация», а углубление профессии.</p>
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Практикуйтесь на бартере по-новому</h4>
+                        <p>Бартер — не «100 заявок, никто не берёт». Это возможность построить систему контента без бюджета. Моя сестра набрала 5000 подписчиков за 3 дня, рассказывая об операции — этот контент кормит теперь врача клиентами.</p>
+                    </div>
+                </div>
+                
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Перестройте воронку продаж</h4>
+                        <p>Не «сколько блогеров найти», а «какой результат нужен и как мы его достигнем». Показывайте разницу между «закупщиком» и «маркетологом» — пусть клиент выбирает.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final-section">
+        <div class="container">
+            <h2>Рынок не умер.<br>Он <span class="highlight">созрел</span>.</h2>
+            <p>Раньше можно было зарабатывать на простой закупке, потому что реклама работала как магнит. Сейчас магнит ослаб — и видно, что вокруг него нужна инфраструктура.</p>
+            
+            <div class="quote-block" style="background: rgba(255,255,255,0.05); text-align: left; max-width: 700px; margin: 50px auto;">
+                <p style="font-size: 24px;">Мы не уходим из профессии. Мы углубляемся в маркетинг. Потому что реклама изначально — это часть маркетинга.</p>
+                <div class="quote-author" style="color: #c0392b;">— Александра Самородова</div>
+            </div>
+            
+            <p>Вопрос только в том, готовы ли вы перестать быть «закупщиком» и стать <span class="highlight">архитектором системы</span> — маркетологом в сфере рекламы, который работает в 7 социальных сетей, понимает стратегию клиента и отвечает не за клики, а за продажи.</p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .step, .role-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Interactive cards
+        document.querySelectorAll('.interactive-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('expanded');
+            });
+        });
+    </script>
+</body>
+</html>
